@@ -1,0 +1,218 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Reaga Vintage";
+  src:
+    url("/fonts/ReagaVintage-Regular.woff2") format("woff2"),
+    url("/fonts/ReagaVintage-Regular.woff") format("woff");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --navy: #0b1f3a;
+  --navy-deep: #071526;
+  --teal: #0f6b6b;
+  --teal-soft: #1a8585;
+  --gold: #c4a35a;
+  --gold-soft: #d4b87a;
+  --ivory: #f7f5f1;
+  --paper: #efeae2;
+  --ink: #1c2430;
+  --ink-muted: #4a5563;
+  --line: rgba(11, 31, 58, 0.12);
+  --background: var(--ivory);
+  --foreground: var(--ink);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-navy: var(--navy);
+  --color-navy-deep: var(--navy-deep);
+  --color-teal: var(--teal);
+  --color-teal-soft: var(--teal-soft);
+  --color-gold: var(--gold);
+  --color-gold-soft: var(--gold-soft);
+  --color-ivory: var(--ivory);
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-line: var(--line);
+  --font-sans: var(--font-source-sans);
+  --font-serif: var(--font-fraunces);
+  --font-logo: "Reaga Vintage", Georgia, serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-source-sans), system-ui, sans-serif;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--teal) 28%, white);
+  color: var(--navy-deep);
+}
+
+.font-serif {
+  font-family: var(--font-fraunces), Georgia, serif;
+}
+
+.font-logo {
+  font-family: "Reaga Vintage", Georgia, serif;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.gold-rule {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  color: var(--teal);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.gold-rule::before,
+.gold-rule::after {
+  content: "";
+  height: 1px;
+  width: 2.25rem;
+  background: var(--gold);
+}
+
+.gold-rule::after {
+  display: none;
+}
+
+@media (min-width: 640px) {
+  .gold-rule::after {
+    display: block;
+  }
+}
+
+.paper-grain {
+  background-image:
+    radial-gradient(circle at 18% 20%, rgba(196, 163, 90, 0.08), transparent 34%),
+    radial-gradient(circle at 88% 10%, rgba(15, 107, 107, 0.07), transparent 28%),
+    linear-gradient(180deg, #f7f5f1 0%, #f3efe8 100%);
+}
+
+.section-pad {
+  padding-block: clamp(4.5rem, 9vw, 7.5rem);
+}
+
+.prose-ahero p {
+  color: var(--ink-muted);
+  line-height: 1.75;
+}
+
+.input-ahero {
+  width: 100%;
+  border: 1px solid var(--line);
+  background: white;
+  border-radius: 0.35rem;
+  padding: 0.85rem 1rem;
+  color: var(--ink);
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.input-ahero:focus {
+  outline: none;
+  border-color: var(--teal);
+  box-shadow: 0 0 0 3px rgba(15, 107, 107, 0.15);
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: var(--navy);
+  color: white;
+  padding: 0.9rem 1.45rem;
+  border-radius: 999px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  transition: background 180ms ease, transform 180ms ease;
+}
+
+.btn-primary:hover {
+  background: var(--navy-deep);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  color: white;
+  padding: 0.9rem 1.45rem;
+  border-radius: 999px;
+  font-weight: 600;
+  transition: background 180ms ease, border-color 180ms ease;
+}
+
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.75);
+}
+
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 1px solid var(--navy);
+  color: var(--navy);
+  padding: 0.85rem 1.35rem;
+  border-radius: 999px;
+  font-weight: 600;
+  transition: background 180ms ease, color 180ms ease;
+}
+
+.btn-outline:hover {
+  background: var(--navy);
+  color: white;
+}
+
+.btn-gold {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: var(--gold);
+  color: var(--navy-deep);
+  padding: 0.9rem 1.45rem;
+  border-radius: 999px;
+  font-weight: 700;
+  transition: background 180ms ease, transform 180ms ease;
+}
+
+.btn-gold:hover {
+  background: var(--gold-soft);
+}
