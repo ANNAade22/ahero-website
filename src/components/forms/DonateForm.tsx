@@ -41,7 +41,7 @@ export function DonateForm() {
     } catch {
       setStatus("error");
       setMessage(
-        "Something went wrong. Please email Info@herrightsorg.com directly.",
+        "Something went wrong. Please email hello@joinahero.com directly.",
       );
     }
   }

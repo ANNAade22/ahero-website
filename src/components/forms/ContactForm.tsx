@@ -31,7 +31,7 @@ export function ContactForm() {
     } catch {
       setStatus("error");
       setMessage(
-        "Something went wrong. Please email Info@herrightsorg.com or call (615) 506-8853.",
+        "Something went wrong. Please email hello@joinahero.com or call (615) 506-8853.",
       );
     }
   }

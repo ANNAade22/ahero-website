@@ -23,7 +23,7 @@ export const metadata: Metadata = {
   },
   description:
     "Accelerating Her Rights Organization is a Minnesota-based nonprofit empowering women and girls through rights advocacy, AI and digital literacy, workforce readiness, entrepreneurship, health education, legal navigation, and community support.",
-  metadataBase: new URL("https://www.herrightsorg.com"),
+  metadataBase: new URL("https://www.joinahero.com"),
   openGraph: {
     title: "AHERO | Accelerating Her Rights Organization",
     description:
