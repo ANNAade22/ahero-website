@@ -49,7 +49,7 @@ export function Footer() {
             </div>
           </div>
 
-          <div className="flex flex-wrap gap-x-8 gap-y-3 text-sm">
+          <div className="flex flex-wrap gap-x-8 gap-y-3 text-sm md:mr-24 lg:mr-40 xl:mr-52">
             <div>
               <p className="text-[10px] font-semibold tracking-[0.16em] text-white/40 uppercase">
                 Explore
