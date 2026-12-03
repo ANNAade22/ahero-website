@@ -41,7 +41,7 @@ export function DonateForm() {
     } catch {
       setStatus("error");
       setMessage(
-        "Something went wrong. Please email hello@joinahero.com directly.",
+        "Something went wrong. Please try again or call (615) 506-8853.",
       );
     }
   }

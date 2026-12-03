@@ -1,4 +1,5 @@
 import { Reveal } from "@/components/Reveal";
+import { SafeEmail } from "@/components/SafeEmail";
 import { ContactForm } from "@/components/forms/ContactForm";
 import { org } from "@/lib/content";
 
@@ -15,16 +16,12 @@ export function ContactStrip() {
             Let&apos;s talk.
           </h2>
           <p className="mt-4 text-base leading-relaxed text-ink-muted">
-            Reach AHERO for programs, partnerships, volunteering, or support.
+            Prefer the form — it keeps spam bots away. You can also call or
+            reveal our email if you need it.
           </p>
           <ul className="mt-8 space-y-3 text-base text-navy">
             <li>
-              <a
-                href={`mailto:${org.email}`}
-                className="underline decoration-gold/60 underline-offset-4"
-              >
-                {org.email}
-              </a>
+              <SafeEmail className="underline decoration-gold/60 underline-offset-4" />
             </li>
             <li>
               <a

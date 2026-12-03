@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { SafeEmail } from "@/components/SafeEmail";
 import { nav, org } from "@/lib/content";
 
 function Star({ className }: { className?: string }) {
@@ -72,12 +73,7 @@ export function Footer() {
               </p>
               <ul className="mt-2 space-y-0.5 text-white/80">
                 <li>
-                  <a
-                    href={`mailto:${org.email}`}
-                    className="transition-colors hover:text-gold"
-                  >
-                    {org.email}
-                  </a>
+                  <SafeEmail className="transition-colors hover:text-gold" />
                 </li>
                 <li>
                   <a
