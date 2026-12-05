@@ -9,6 +9,7 @@ type InquiryBody = {
   reason?: string;
   amount?: string;
   message?: string;
+  company_website?: string;
 };
 
 export async function POST(request: Request) {
@@ -18,6 +19,11 @@ export async function POST(request: Request) {
     body = (await request.json()) as InquiryBody;
   } catch {
     return NextResponse.json({ error: "Invalid JSON" }, { status: 400 });
+  }
+
+  // Honeypot: real visitors never see this field, so a value means a bot.
+  if (String(body.company_website ?? "").trim()) {
+    return NextResponse.json({ ok: true });
   }
 
   const name = String(body.name ?? "").trim();

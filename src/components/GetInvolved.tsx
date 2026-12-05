@@ -24,7 +24,14 @@ export function GetInvolved() {
 
         <div className="mt-12 grid gap-8 lg:grid-cols-[1.1fr_0.9fr]">
           <Reveal>
-            <div id="donate" className="scroll-mt-28 border border-line bg-white p-7 md:p-9">
+            <div
+              id="donate"
+              className="relative scroll-mt-28 overflow-hidden rounded-2xl border border-line bg-white p-7 shadow-[0_30px_60px_-34px_rgba(7,21,38,0.35)] md:p-9"
+            >
+              <div
+                aria-hidden
+                className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-gold via-gold-soft to-teal"
+              />
               <h2 className="font-serif text-3xl text-navy">Donate</h2>
               <p className="mt-3 text-sm leading-relaxed text-ink-muted md:text-base">
                 Your gift helps AHERO provide practical programs for women and

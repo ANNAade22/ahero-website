@@ -36,9 +36,13 @@ export function ContactStrip() {
         </Reveal>
 
         <Reveal delay={0.08}>
-          <div className="border border-line bg-white p-7 md:p-9">
+          <div className="relative overflow-hidden rounded-2xl border border-line bg-white p-7 shadow-[0_30px_60px_-34px_rgba(7,21,38,0.35)] md:p-9">
+            <div
+              aria-hidden
+              className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-gold via-gold-soft to-teal"
+            />
             <h3 className="font-serif text-2xl text-navy">Send a message</h3>
-            <div className="mt-6">
+            <div className="mt-7">
               <ContactForm />
             </div>
           </div>

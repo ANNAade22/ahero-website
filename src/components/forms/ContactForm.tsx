@@ -1,96 +1,91 @@
 "use client";
 
-import { FormEvent, useState } from "react";
 import { contactReasons } from "@/lib/content";
+import {
+  ChoiceChips,
+  Field,
+  FormError,
+  FormSuccess,
+  Honeypot,
+  SubmitButton,
+  TextArea,
+  useInquiry,
+} from "@/components/forms/fields";
+
+const shortLabels: Record<(typeof contactReasons)[number], string> = {
+  "General inquiry": "General",
+  "Program information / referral": "Programs",
+  "Volunteer interest": "Volunteer",
+  Partnership: "Partnership",
+  "Donation / funding": "Donation",
+  Media: "Media",
+  Other: "Other",
+};
+
+const reasonOptions = contactReasons.map((value) => ({
+  value,
+  label: shortLabels[value],
+}));
 
 export function ContactForm() {
-  const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">(
-    "idle",
-  );
-  const [message, setMessage] = useState("");
+  const { status, errors, onBlur, onInput, onSubmit, reset } = useInquiry("contact");
 
-  async function onSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    setStatus("loading");
-    setMessage("");
-
-    const form = event.currentTarget;
-    const data = Object.fromEntries(new FormData(form).entries());
-
-    try {
-      const res = await fetch("/api/inquiry", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ type: "contact", ...data }),
-      });
-
-      if (!res.ok) throw new Error("Request failed");
-      setStatus("success");
-      setMessage("Thank you. A member of the AHERO team will respond as soon as possible.");
-      form.reset();
-    } catch {
-      setStatus("error");
-      setMessage(
-        "Something went wrong. Please use the form again or call (615) 506-8853.",
-      );
-    }
+  if (status === "success") {
+    return (
+      <FormSuccess actionLabel="Send another message" onReset={reset}>
+        A member of the AHERO team will respond as soon as possible.
+      </FormSuccess>
+    );
   }
 
   return (
-    <form onSubmit={onSubmit} className="space-y-4" noValidate>
-      <div className="grid gap-4 sm:grid-cols-2">
-        <label className="block text-sm font-medium text-navy">
-          Full name
-          <input name="name" required className="input-ahero mt-2" autoComplete="name" />
-        </label>
-        <label className="block text-sm font-medium text-navy">
-          Email address
-          <input
-            name="email"
-            type="email"
-            required
-            className="input-ahero mt-2"
-            autoComplete="email"
-          />
-        </label>
+    <form onSubmit={onSubmit} className="relative space-y-5" noValidate>
+      <Honeypot />
+      <div className="grid gap-5 sm:grid-cols-2">
+        <Field
+          label="Full name"
+          name="name"
+          autoComplete="name"
+          error={errors.name}
+          onBlur={onBlur}
+          onInput={onInput}
+        />
+        <Field
+          label="Email"
+          name="email"
+          type="email"
+          autoComplete="email"
+          placeholder="you@example.com"
+          error={errors.email}
+          onBlur={onBlur}
+          onInput={onInput}
+        />
       </div>
-      <div className="grid gap-4 sm:grid-cols-2">
-        <label className="block text-sm font-medium text-navy">
-          Phone number
-          <input name="phone" type="tel" className="input-ahero mt-2" autoComplete="tel" />
-        </label>
-        <label className="block text-sm font-medium text-navy">
-          Organization
-          <input name="organization" className="input-ahero mt-2" />
-        </label>
+      <div className="grid gap-5 sm:grid-cols-2">
+        <Field label="Phone" name="phone" type="tel" autoComplete="tel" optional />
+        <Field label="Organization" name="organization" autoComplete="organization" optional />
       </div>
-      <label className="block text-sm font-medium text-navy">
-        Reason for contact
-        <select name="reason" className="input-ahero mt-2" defaultValue={contactReasons[0]}>
-          {contactReasons.map((reason) => (
-            <option key={reason} value={reason}>
-              {reason}
-            </option>
-          ))}
-        </select>
-      </label>
-      <label className="block text-sm font-medium text-navy">
-        Message
-        <textarea name="message" required rows={5} className="input-ahero mt-2 resize-y" />
-      </label>
-      <button type="submit" className="btn-primary" disabled={status === "loading"}>
-        {status === "loading" ? "Sending…" : "Send Message"}
-      </button>
-      {message ? (
-        <p
-          role="status"
-          className={
-            status === "error" ? "text-sm text-red-700" : "text-sm text-teal"
-          }
-        >
-          {message}
-        </p>
+      <ChoiceChips
+        legend="What's this about?"
+        name="reason"
+        options={reasonOptions}
+        defaultValue={contactReasons[0]}
+      />
+      <TextArea
+        label="Message"
+        name="message"
+        placeholder="How can we help?"
+        error={errors.message}
+        onBlur={onBlur}
+        onInput={onInput}
+      />
+      {status === "error" ? (
+        <FormError>
+          Something went wrong sending your message. Please try again or call
+          (615) 506-8853.
+        </FormError>
       ) : null}
+      <SubmitButton loading={status === "loading"}>Send Message</SubmitButton>
     </form>
   );
 }

@@ -132,18 +132,40 @@ body {
 
 .input-ahero {
   width: 100%;
-  border: 1px solid var(--line);
-  background: white;
-  border-radius: 0.35rem;
+  border: 1px solid rgba(11, 31, 58, 0.1);
+  background: var(--ivory);
+  border-radius: 0.85rem;
   padding: 0.85rem 1rem;
   color: var(--ink);
-  transition: border-color 160ms ease, box-shadow 160ms ease;
+  font-size: 0.95rem;
+  transition:
+    border-color 180ms ease,
+    background-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.input-ahero::placeholder {
+  color: rgba(74, 85, 99, 0.6);
+}
+
+.input-ahero:hover {
+  border-color: rgba(11, 31, 58, 0.22);
 }
 
 .input-ahero:focus {
   outline: none;
-  border-color: var(--teal);
-  box-shadow: 0 0 0 3px rgba(15, 107, 107, 0.15);
+  background: white;
+  border-color: var(--gold);
+  box-shadow: 0 0 0 4px rgba(196, 163, 90, 0.18);
+}
+
+.input-ahero[aria-invalid="true"] {
+  border-color: #be123c;
+  background: #fff7f8;
+}
+
+.input-ahero[aria-invalid="true"]:focus {
+  box-shadow: 0 0 0 4px rgba(190, 18, 60, 0.12);
 }
 
 /* Button family — shared shape, arrow nudge, lift */
