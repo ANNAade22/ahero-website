@@ -195,7 +195,7 @@ export function Header() {
             <div className="flex items-center gap-2">
               <Link
                 href="/get-involved"
-                className="nav-shine group relative hidden items-center gap-1.5 overflow-hidden rounded-full bg-gold px-5 py-2.5 text-sm font-semibold text-navy-deep transition-colors hover:bg-gold-soft focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none sm:inline-flex"
+                className="nav-shine group relative isolate hidden items-center gap-1.5 overflow-hidden rounded-full bg-gold px-5 py-2.5 text-sm font-semibold text-navy-deep transition-colors hover:bg-gold-soft focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none sm:inline-flex"
               >
                 Support Us
                 <Arrow className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5" />
@@ -300,7 +300,6 @@ export function Header() {
                   className="btn-gold w-full"
                 >
                   Support Our Mission
-                  <Arrow className="h-4 w-4" />
                 </Link>
                 <div className="mt-6 flex flex-wrap items-center justify-between gap-3 text-sm text-white/70">
                   <a href={`tel:${org.phoneHref}`} className="hover:text-gold">

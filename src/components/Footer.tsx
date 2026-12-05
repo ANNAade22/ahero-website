@@ -34,16 +34,10 @@ export function Footer() {
               <span className="italic text-gold-soft">We help women lead.</span>
             </p>
             <div className="mt-3 flex flex-wrap gap-2">
-              <Link
-                href="/get-involved"
-                className="rounded-full bg-gold px-4 py-2 text-sm font-semibold text-navy-deep transition-colors hover:bg-gold-soft"
-              >
+              <Link href="/get-involved" className="btn-gold btn-sm">
                 Support Our Mission
               </Link>
-              <Link
-                href="/funders"
-                className="rounded-full border border-white/35 px-4 py-2 text-sm font-semibold text-white transition-colors hover:border-gold hover:text-gold"
-              >
+              <Link href="/funders" className="btn-secondary btn-sm">
                 Partner With Us
               </Link>
             </div>

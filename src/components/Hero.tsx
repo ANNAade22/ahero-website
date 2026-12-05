@@ -37,7 +37,7 @@ export function Hero() {
             women and girls.
           </p>
           <div className="mt-9 flex flex-wrap gap-3">
-            <a href="/get-involved" className="btn-gold">
+            <a href="/get-involved" className="btn-gold nav-shine">
               Support Our Mission
             </a>
             <a href="/programs" className="btn-secondary">
