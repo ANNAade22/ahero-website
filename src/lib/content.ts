@@ -3,7 +3,7 @@ export const org = {
   acronym: "AHERO",
   founders: ["Simran Dahir Yussuf", "Ismahan Aden"] as const,
   /** Prefer SafeEmail / contact form in UI — kept for server-side use only. */
-  email: "hello@joinahero.com",
+  email: "hello.joinahero@gmail.com",
   phoneDisplay: "(615) 506-8853",
   phoneHref: "+16155068853",
   website: "www.joinahero.com",

@@ -9,8 +9,24 @@ type SafeEmailProps = {
 };
 
 /** Email is never printed as a full address in the initial HTML. */
-const USER = ["h", "e", "l", "l", "o"].join("");
-const HOST = ["j", "o", "i", "n", "a", "h", "e", "r", "o", ".", "c", "o", "m"].join("");
+const USER = [
+  "h",
+  "e",
+  "l",
+  "l",
+  "o",
+  ".",
+  "j",
+  "o",
+  "i",
+  "n",
+  "a",
+  "h",
+  "e",
+  "r",
+  "o",
+].join("");
+const HOST = ["g", "m", "a", "i", "l", ".", "c", "o", "m"].join("");
 
 function address() {
   return `${USER}@${HOST}`;
